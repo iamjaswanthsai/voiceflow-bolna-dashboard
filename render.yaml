@@ -11,6 +11,6 @@ services:
       - key: DEMO_MODE
         value: false
       - key: BOLNA_API_KEY
-        value: bn-d4ea67844710453fb3e7dd153208d776
+        sync: false
       - key: BOLNA_API_URL
         value: https://api.bolna.ai

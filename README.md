@@ -1,6 +1,6 @@
-# 🎙️ VoiceFlow AI — Enterprise Lead Qualification Dashboard
+# 🎙️ VoiceFlow AI — Lead Qualification Dashboard (Demo)
 
-> AI-powered voice agent for automated B2B lead qualification & appointment scheduling, built on [Bolna](https://bolna.ai).
+> Demo / portfolio project: a voice-agent dashboard for B2B lead qualification & appointment scheduling, built on [Bolna](https://bolna.ai). Seeded data is simulated unless you configure your own Bolna account.
 
 ![Node.js](https://img.shields.io/badge/Node.js-18+-339933?logo=nodedotjs&logoColor=white)
 ![Express](https://img.shields.io/badge/Express-4.x-000000?logo=express&logoColor=white)
@@ -18,17 +18,18 @@ Navigate to the **Live Demo** page in the sidebar to see the complete end-to-end
 
 ---
 
-## 📋 Enterprise Use Case
+## 📋 Use Case (illustrative)
 
-**Problem**: B2B SaaS companies lose 35-50% of inbound leads due to slow response times (avg 42 hours).
+**Scenario**: A B2B team wants to respond to inbound leads faster than a manual
+call queue allows.
 
-**Solution**: AI voice agent makes outbound calls within 60 seconds, qualifies leads using **BANT criteria** (Budget, Authority, Need, Timeline), and books appointments automatically.
+**Demo approach**: An AI voice agent is configured to place outbound calls,
+qualify leads using **BANT criteria** (Budget, Authority, Need, Timeline), and
+record structured outcomes via webhook for review in this dashboard.
 
-| Metric | Before (Manual) | After (Voice AI) | Impact |
-|--------|-----------------|-------------------|--------|
-| Lead Response Time | 42 hours | < 60 seconds | 2,500x faster |
-| Cost per Qualification | $15-25 | $0.50-1.50 | 90% reduction |
-| Appointments/Day | 8-12 | 40-80 | 5x throughput |
+> No performance, cost, or conversion metrics are claimed for this project.
+> Any numbers shown in the seeded dashboard / demo data are simulated
+> examples, not measured production results.
 
 ---
 
@@ -112,6 +113,13 @@ npm run dev
 | `PORT` | Backend server port | `3001` |
 | `DEMO_MODE` | Use simulated data | `true` |
 
+### Tests
+
+```bash
+npm test   # Node built-in test runner (smoke tests, no extra deps)
+npm run build
+```
+
 ---
 
 ## 🔧 Tech Stack
@@ -169,6 +177,31 @@ npm run dev
 
 ---
 
+## ⚠️ Limitations & Security Notes
+
+This is a demo/portfolio project, **not production-ready**:
+
+- **No authentication or authorization** — every API route (including
+  `PUT /api/agent-config` and campaign/call endpoints) is open to anyone who
+  can reach the server. Do not expose it publicly with real data or a real
+  Bolna key without adding auth first.
+- **CORS is wide open** — the server uses `app.use(cors())` with no origin
+  allowlist.
+- **Webhook is unauthenticated** — `POST /api/webhook/bolna` performs no
+  signature/secret verification, so forged events could be accepted. Add
+  Bolna webhook verification (or a shared secret) before real use.
+- **Masked key exposure** — `GET /api/agent-config` returns a masked form of
+  the configured API key (prefix/suffix). Combined with no auth, treat the
+  deployment as trusted-network only.
+- **Secrets** — set `BOLNA_API_KEY` only via environment variables / your
+  host's secret manager (see `render.yaml`: `sync: false`). Never commit a
+  real key to git.
+- **Storage** — SQLite is a local file (`server/db/voiceflow.db`, gitignored
+  along with its `-wal`/`-shm` sidecars); it is ephemeral on most PaaS free
+  tiers and not suitable for multi-instance deployments.
+- **Demo mode** — with `DEMO_MODE=true` (the `.env.example` default) Bolna
+  calls are simulated and seeded data is fictional.
+
 ## 📄 License
 
-MIT
+MIT — see [LICENSE](LICENSE).
